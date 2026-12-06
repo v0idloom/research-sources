@@ -133,7 +133,8 @@ def test_community_is_an_unknown_channel_and_nothing_runs(capsys, monkeypatch):
     message = envelope["error"]["message"]
     assert "invalid choice: 'community'" in message
     listed = message.split("choose from", 1)[1]
-    assert set(re.findall(r"'([^']+)'", listed)) == {"x", "reddit", "hn", "linkedin", "instagram", "youtube", "appstore", "check"}
+    # Python 3.13 stopped quoting each choice, so read the names out either way.
+    assert set(re.findall(r"[a-z]+", listed)) == {"x", "reddit", "hn", "linkedin", "instagram", "youtube", "appstore", "check"}
     assert calls == []
 
 
